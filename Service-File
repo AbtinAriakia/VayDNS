@@ -6,7 +6,7 @@ After=network-online.target
 [Service]
 Type=simple
 ExecStart=/usr/local/bin/vaydns-server \
-    -tcp :5300 \
+    -udp :5300 \
     -domain t.example.com \
     -upstream 127.0.0.1:22 \
     -privkey-file /etc/vaydns/server.key \
