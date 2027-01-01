@@ -2,6 +2,7 @@
 Description=VayDNS Tunnel Server
 Documentation=https://github.com/net2share/vaydns
 After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=notify
@@ -11,8 +12,9 @@ ExecStart=/usr/local/bin/vaydns-server \
     -upstream 127.0.0.1:22 \
     -privkey-file /etc/vaydns/server.key \
     -mtu 1452
-Restart=on-failure
-RestartSec=10s
+Restart=always
+RestartSec=5
+RestartPreventExitStatus=78
 NoNewPrivileges=true
 LimitNOFILE=infinity
 
